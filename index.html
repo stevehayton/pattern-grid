@@ -4,61 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pattern grid projector</title>
+<meta name="claude:search" content="A sewing pattern drafting tool. Upload a pattern image, set its scale from a test square or a line of known length, then project an inch or centimeter grid over it, move the grid into place, and measure between points. Similar to a scaled pattern grid or tracing grid.">
+<meta name="description" content="Upload a sewing pattern, set its scale, lay a measuring grid over it and measure to redraft it at any size. Made by Vignatha.">
+<meta property="og:title" content="Pattern grid projector">
+<meta property="og:description" content="Upload a sewing pattern, set its scale, and measure it on a grid.">
+<meta name="theme-color" content="#00a99d">
 <link rel="icon" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="A sewing pattern drafting tool. Upload a pattern image, set its scale from a test square or a line of known length, then project an inch or centimeter grid over it, move the grid into place, and measure between points. Similar to a scaled pattern grid or tracing grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1F4F5;--panel:#FFFFFF;--ink:#16232B;--mute:#5E6F79;--line:#D3DDE1;--acc:#0E6E8C;--accink:#FFFFFF;--soft:#E3F0F5;
---font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F171C;--panel:#172229;--ink:#E5EEF2;--mute:#94A6B0;--line:#2A3B44;--acc:#4FB6D6;--accink:#06222C;--soft:#1E3440;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F171C;--panel:#172229;--ink:#E5EEF2;--mute:#94A6B0;--line:#2A3B44;--acc:#4FB6D6;--accink:#06222C;--soft:#1E3440;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font)}
-main{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:22px;font-weight:650;margin:0 0 2px}
-.lede{margin:0 0 16px;color:var(--mute)}
-.app{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:860px){.app{grid-template-columns:1fr}}
-.panel{display:flex;flex-direction:column;gap:12px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+:root{--white:#fff;--ink:#0e2526;--soft:#4d6463;--teal:#00a99d;--teal-deep:#00756d;--tint:#eaf7f6;--line:#d5e6e4;--coral:#ff6b4a;--amber:#ffc24b;--radius:22px;--ease:cubic-bezier(.25,0,0,1);
+--display:"Fraunces",Georgia,serif;--body:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.35rem}
+.brand i{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1rem}
+.toplink{white-space:nowrap;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--teal-deep);padding:10px 16px;border-radius:999px;border:2px solid var(--line);transition:all .2s var(--ease)}
+.toplink:hover{border-color:var(--teal);background:var(--tint)}
+
+/* hero */
+.hero{position:relative;padding:18px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep)}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--teal)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;letter-spacing:-.02em;margin:12px 0 12px}
+h1 em{font-style:italic;font-weight:700;color:var(--teal)}
+.lede{font-size:clamp(1.05rem,2vw,1.2rem);color:var(--soft);max-width:38rem;margin:0}
+.how{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.how li{display:flex;align-items:center;gap:10px;background:var(--tint);border-radius:999px;padding:8px 16px 8px 8px;font-weight:600;font-size:.95rem}
+.how li b{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.85rem}
+
+/* drop zone */
+#drop{margin:8px 0 60px;border:2.5px dashed #9fd6d1;border-radius:28px;background:linear-gradient(var(--tint),var(--tint)),#fff;padding:44px 20px;text-align:center;display:grid;justify-items:center;gap:10px;transition:all .2s var(--ease)}
+#drop.over{border-color:var(--teal);background:#dff3f1;transform:scale(1.01)}
+#drop svg{width:min(260px,70%);height:auto;margin-bottom:6px}
+#drop strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3vw,1.9rem)}
+#drop span{display:block;color:var(--soft);margin-bottom:8px}
+
+/* buttons */
+button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid transparent;font-weight:700;padding:.7rem 1.3rem;font-size:.95rem;background:var(--teal);color:#fff;transition:all .2s var(--ease)}
+button:hover{background:var(--teal-deep);transform:translateY(-2px)}
+#pick{padding:.95rem 2rem;font-size:1.05rem;box-shadow:0 10px 24px rgba(0,117,109,.25)}
+button.g{background:#fff;color:var(--ink);border-color:var(--line);padding:.55rem 1rem;font-size:.9rem}
+button.g:hover{border-color:var(--teal);background:var(--tint)}
+button.g.on{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* app layout */
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start;margin-bottom:60px}
+@media (max-width:860px){.app{grid-template-columns:1fr}.stage{order:-1}#view{max-height:60vh}}
+.panel{display:flex;flex-direction:column;gap:14px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;transition:opacity .2s var(--ease)}
 .step.off{opacity:.45;pointer-events:none}
-.step h2{font-size:14px;font-weight:650;margin:0 0 10px;display:flex;gap:8px;align-items:center}
-.step h2 b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--accink);font-size:12px}
-.hint{margin:8px 0;color:var(--mute);font-size:13px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}
-label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
-input,select,button{font:inherit;color:var(--ink)}
-input[type=number],select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px;min-width:0}
-input[type=number]{width:92px}
-input[type=range]{accent-color:var(--acc)}
-button{background:var(--acc);color:var(--accink);border:0;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer}
-button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button.g.on{background:var(--soft);border-color:var(--acc)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);padding:3px;border-radius:10px}
-.tabs button{background:transparent;color:var(--mute);padding:7px 6px;font-size:13px}
-.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.step h2{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.step h2 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--body);font-size:.9rem}
+.hint{margin:10px 0;color:var(--soft);font-size:.92rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
+label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700;color:var(--soft)}
+input,select{font:inherit;color:var(--ink)}
+input[type=number],select{background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px;font-weight:500}
+input[type=number]{width:104px}
+input[type=number]:focus,select:focus{border-color:var(--teal)}
+input[type=range]{accent-color:var(--teal);width:100%}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tint);padding:4px;border-radius:999px;margin-top:6px}
+.tabs button{background:transparent;color:var(--soft);padding:8px 6px;font-size:.88rem;border:0}
+.tabs button:hover{transform:none;background:rgba(255,255,255,.6)}
+.tabs button.on{background:#fff;color:var(--teal-deep);box-shadow:0 2px 8px rgba(14,37,38,.1)}
+.panel>.row{gap:10px}
+
+/* stage */
 .stage{min-width:0}
-#status{margin:0 0 8px;font-weight:600;font-size:14px}
-.zrow{display:flex;gap:10px;align-items:center;margin-bottom:8px;color:var(--mute);font-size:12px}
-#view{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:auto;max-height:76vh}
+#status{margin:0 0 10px;font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.3}
+.zrow{display:flex;gap:12px;align-items:center;margin-bottom:10px;color:var(--soft);font-size:.85rem;font-weight:700}
+.zrow input{max-width:260px}
+#view{border:1.5px solid var(--line);border-radius:var(--radius);background:#f6faf9;overflow:auto;max-height:76vh}
 #cv{display:block}
-#read{margin:10px 0 0;font-size:14px;font-weight:600}
-#drop{padding:56px 20px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:12px;background:var(--panel)}
-#drop.over{border-color:var(--acc)}
-#drop strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-#drop span{display:block;margin-bottom:14px}
-#snap img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+#read{margin:12px 0 0;font-weight:700;color:var(--teal-deep);background:var(--tint);border-radius:14px;padding:0 14px}
+#read:not(:empty){padding:12px 14px}
+#snap{margin-top:16px}
+#snap img{max-width:100%;border:1.5px solid var(--line);border-radius:16px}
+
+/* footer */
+footer{background:var(--ink);color:rgba(255,255,255,.8);padding:26px 0;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer a{color:#fff;font-weight:700;text-decoration:none}
+footer a:hover{color:var(--amber)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="https://vignatha.com"><i>V</i>Vignatha</a>
+ <a class="toplink" href="https://vignatha.com/#made">More projects</a>
+</header>
 <main>
-<h1>Pattern grid projector</h1>
-<p class="lede">Upload a pattern, set its scale, then move the grid and measure to draft it yourself.</p>
-<div id="drop"><strong>Drop a pattern image here</strong><span>PNG or JPG. For a PDF, export a page as an image first.</span><button id="pick" type="button">Choose image</button><input id="file" type="file" accept="image/*" hidden></div>
+<section class="hero">
+ <span class="eyebrow">Sewing tool</span>
+ <h1>Pattern grid <em>projector</em></h1>
+ <p class="lede">Upload a pattern, set its scale, then move the grid and measure to draft it yourself.</p>
+ <ol class="how"><li><b>1</b>Set the grid</li><li><b>2</b>Line it up</li><li><b>3</b>Measure</li></ol>
+</section>
+<div id="drop">
+ <svg viewBox="0 0 260 150" aria-hidden="true">
+  <rect x="2" y="2" width="256" height="146" rx="16" fill="#fff" stroke="#9fd6d1" stroke-width="2"/>
+  <g stroke="#00a99d" stroke-opacity=".35" stroke-width="1.5">
+   <path d="M34 2v146M66 2v146M98 2v146M130 2v146M162 2v146M194 2v146M226 2v146M2 34h256M2 66h256M2 98h256M2 130h256"/>
+  </g>
+  <path d="M70 28c22-6 44-6 62 4l10 40-14 58H66L54 76z" fill="#ffc24b" fill-opacity=".35" stroke="#0e2526" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <path d="M160 40h56l8 70-34 20-38-20z" fill="#ff6b4a" fill-opacity=".25" stroke="#0e2526" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 6"/>
+  <path d="M100 66h96" stroke="#ff6b4a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="100" cy="66" r="5" fill="#ff6b4a"/><circle cx="196" cy="66" r="5" fill="#ff6b4a"/>
+  <rect x="122" y="50" width="52" height="20" rx="6" fill="#fff" stroke="#ff6b4a" stroke-width="2"/>
+  <text x="148" y="64" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="12" fill="#b34700">6 in</text>
+ </svg>
+ <strong>Drop a pattern image here</strong>
+ <span>PNG or JPG. For a PDF, export a page as an image first.</span>
+ <button id="pick" type="button">Choose image</button><input id="file" type="file" accept="image/*" hidden>
+</div>
 
 <div id="work" class="app" hidden>
 <div class="panel">
@@ -93,6 +164,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </div>
 </div>
 </main>
+</div>
+<footer><div class="wrap"><span>Made by Vignatha</span><a href="https://vignatha.com">vignatha.com</a></div></footer>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},cv=$('cv'),ctx=cv.getContext('2d');
